@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F2EFE8">
-<title>2027 비전보드 배경화면 메이커 — v4.3 실제 iOS 잠금화면 1:1 가이드 · 실사 스티커 24종 · 로즈 필름</title>
-<meta name="description" content="2027 비전보드를 풀블리드 필름 콜라주 잠금화면 배경화면으로 만드는 스튜디오. 실제 아이폰 잠금화면을 픽셀 실측한 1:1 가이드(날짜·큰 시계·위젯 영역 점선·하단 버튼), 흰 테두리를 지운 실사 동물 짤 16종 + 실사 오브제 8종 투명 스티커(오프라인 내장), 큰 컷과 작은 컷이 리듬을 이루는 러프 비율 그리드(4·6·8·9·12·15·16칸), 투명 배경을 그대로 살리는 누끼 사진 스티커, 주제별 빈 칸 이름표, 사진 슬롯, 통합 필름 색감(무디·코닥 웜·쿨 시네마·빈티지 매트·로즈 필름·오리지널)과 그레인, 폰트·스타일을 고르는 문구 레이어, 기종별 실제 해상도 고화질 PNG 저장까지 한 페이지에서.">
+<title>2027 비전보드 배경화면 메이커 — v4.4 실제 iOS 잠금화면 1:1 가이드 · 실사 스티커 24종 · 로즈 필름 · Pinterest 바로가기</title>
+<meta name="description" content="2027 비전보드를 풀블리드 필름 콜라주 잠금화면 배경화면으로 만드는 스튜디오. 실제 아이폰 잠금화면을 픽셀 실측한 1:1 가이드(날짜·큰 시계·위젯 영역 점선·하단 버튼), 흰 테두리를 지운 실사 동물 짤 16종 + 실사 오브제 8종 투명 스티커(오프라인 내장), 큰 컷과 작은 컷이 리듬을 이루는 러프 비율 그리드(4·6·8·9·12·15·16칸), 투명 배경을 그대로 살리는 누끼 사진 스티커, 주제별 빈 칸 이름표, 사진 슬롯, 고른 주제에 맞는 검색어로 Pinterest를 새 창에서 여는 Pinterest 바로가기 버튼, 통합 필름 색감(무디·코닥 웜·쿨 시네마·빈티지 매트·로즈 필름·오리지널)과 그레인, 폰트·스타일을 고르는 문구 레이어, 기종별 실제 해상도 고화질 PNG 저장까지 한 페이지에서.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234C6E52'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='30' fill='%231B271C' text-anchor='middle'%3E27%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -473,6 +473,26 @@ a{ color:inherit; text-decoration:none; }
 .slot-sliders{ flex-direction:row; gap:10px; min-width:max-content; }
 .slot-sliders .slider{ grid-template-columns:28px 92px 34px; gap:5px; font-size:10.5px; }
 .slot-sliders .slider output{ font-size:10px; }
+/* v4.4 — Pinterest 바로가기 버튼 (③ 카테고리·사진, #slotEdit 바로 아래) */
+.pin-box{ display:flex; flex-direction:column; align-items:flex-start; gap:3px; margin-top:1px; min-width:0; max-width:100%; }
+.pin-btn{
+  display:inline-flex; align-items:center; gap:6px; max-width:100%; min-width:0;
+  background:#C0212B; color:#FFF9F4; border-radius:999px; padding:4px 12px 4px 4px;
+  font-size:12px; font-weight:800; letter-spacing:-.02em; line-height:1.25;
+  box-shadow:0 6px 14px -8px rgba(192,33,43,.75);
+  transition:background .15s, transform .1s;
+}
+.pin-btn:hover{ background:#A91B25; }
+.pin-btn:active{ transform:scale(.98); }
+.pin-btn:focus-visible{ outline:2px solid #C0212B; outline-offset:2px; }
+.pin-badge{
+  flex:none; width:21px; height:21px; border-radius:50%; background:#fff; color:#C0212B;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-family:'Playfair Display', 'Gowun Batang', Georgia, 'Noto Serif KR', serif; font-size:14px; font-weight:700; line-height:1;
+  letter-spacing:0; padding-bottom:1px;
+}
+.pin-txt{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pin-hint{ margin:0; font-size:10.5px; color:var(--muted); line-height:1.4; letter-spacing:-.02em; }
 
 /* ── 5 text · stickers ── */
 .text-mode-seg{ align-self:flex-start; }
@@ -911,6 +931,10 @@ a{ color:inherit; text-decoration:none; }
               <label class="slider"><span>상하</span><input type="range" id="slY" min="-100" max="100" step="1" value="0"><output id="outY">0</output></label>
             </div>
           </div>
+          <div class="pin-box" id="pinBox">
+            <a class="pin-btn" id="pinBtn" href="https://www.pinterest.co.kr/search/pins/?q=2027%20%EB%B9%84%EC%A0%84%EB%B3%B4%EB%93%9C" target="_blank" rel="noopener"><span class="pin-badge" aria-hidden="true">P</span><span class="pin-txt" id="pinTxt">Pinterest에서 '2027 비전보드' 찾기 ↗</span></a>
+            <p class="pin-hint">새 창에서 열린 사진은 저장·복사 후 여기에 올려 주세요</p>
+          </div>
           <p class="hint-line">빈 칸을 누르면 앨범에서 사진을 고르고, 복사한 사진은 Ctrl/⌘+V로 바로 붙여넣을 수 있어요.</p>
         </section>
 
@@ -1156,6 +1180,19 @@ window.VB_STICKER_DATA = {"v":"4.2","groups":[{"id":"animal","name":"동물 짤"
     { id: 'home',   ko: '집',        short: '집',     color: '#7E8F6A' },
   ];
   const DEFAULT_CATS = ['love', 'travel', 'money', 'health', 'beauty', 'career', 'home'];
+  /* v4.4 — ③ 카테고리·사진의 Pinterest 바로가기: 기본 주제 7개는 감성 검색어로 매핑,
+     직접 추가한 주제는 `2027 <이름> aesthetic vision board`, 주제가 없으면 폴백. */
+  const PIN_URL = 'https://www.pinterest.co.kr/search/pins/?q=';
+  const PIN_QUERIES = {
+    career: '2027 career work aesthetic vision board',
+    love:   '2027 couple love aesthetic vision board',
+    money:  '2027 money wealth aesthetic vision board',
+    health: '2027 wellness fitness aesthetic vision board',
+    beauty: '2027 beauty fashion aesthetic vision board',
+    travel: '2027 travel aesthetic vision board',
+    home:   '2027 cozy home interior aesthetic vision board',
+  };
+  const PIN_FALLBACK = { label: '2027 비전보드', query: '2027 비전보드' };
 
   const FRAME_COLORS = ['#F7F3EC', '#FFFFFF', '#141414', '#2A211C', '#2F4634', '#D8B4BB'];
 
@@ -1702,6 +1739,15 @@ window.VB_STICKER_DATA = {"v":"4.2","groups":[{"id":"animal","name":"동물 짤"
     return cats[Math.floor(i / per) % cats.length];
   }
   function catLabel(cat) { return cat ? (cat.short || cat.ko) : ''; }
+  /* v4.4 — Pinterest 검색 대상: 선택한 슬롯의 주제 → 활성(포커스) 주제 → `2027 비전보드` 폴백 */
+  function pinTarget() {
+    const slotCat = catForSlot(state.selSlot);
+    const focus = state.focusCat ? (CATS.find(c => c.id === state.focusCat) || state.customCats.find(c => c.id === state.focusCat)) : null;
+    const cat = slotCat || focus;
+    if (!cat) return { cat: null, label: PIN_FALLBACK.label, query: PIN_FALLBACK.query };
+    const query = PIN_QUERIES[cat.id] || `2027 ${cat.ko || catLabel(cat)} aesthetic vision board`;
+    return { cat, label: catLabel(cat), query };
+  }
   const findText = id => state.texts.find(t => t.id === id);
   const hasPhoto = s => !!(s && s.src);
   const photoReady = s => !!(s && s.img && s.img.naturalWidth > 0);
@@ -3629,6 +3675,12 @@ window.VB_STICKER_DATA = {"v":"4.2","groups":[{"id":"animal","name":"동물 짤"
     }
     $('#seTitle').textContent = `${pad2(i + 1)}번 칸`;
     $('#seCat').textContent = cat ? catLabel(cat) : '주제 없음';
+    const pin = pinTarget();
+    const pinBtn = $('#pinBtn');
+    if (pinBtn) {
+      pinBtn.href = PIN_URL + encodeURIComponent(pin.query);
+      const pinTxt = $('#pinTxt'); if (pinTxt) pinTxt.textContent = `Pinterest에서 '${pin.label}' 찾기 ↗`;
+    }
     const z = $('#slZoom'); z.value = ph ? Math.round((s.zoom || 1) * 100) : 100; $('#outZoom').textContent = `${z.value}%`;
     const x = $('#slX'); x.value = ph ? Math.round((s.ox || 0) * 100) : 0; $('#outX').textContent = `${x.value}`;
     const y = $('#slY'); y.value = ph ? Math.round((s.oy || 0) * 100) : 0; $('#outY').textContent = `${y.value}`;
@@ -4279,7 +4331,11 @@ window.VB_STICKER_DATA = {"v":"4.2","groups":[{"id":"animal","name":"동물 짤"
 
     window.VB = {
       get state() { return state; },
-      DEVICES, CATS, FILTERS, FILTER_IDS, LAYOUTS, LAYOUT_IDS, TEXT_FONTS, TEXT_FONT_IDS, LEGACY_FONTS, TEXT_RECS, TEXT_COLORS, CARD_BGS, CARD_RADII, RATIOS, RATIO_IDS, PER_CAT_OPTS, MAT_TONES, FRAME_COLORS, STICKERS: STICKER_IDS, TEXT_SEAM: SEAM_COLOR,
+      DEVICES, CATS, FILTERS, FILTER_IDS, LAYOUTS, LAYOUT_IDS, TEXT_FONTS, TEXT_FONT_IDS, LEGACY_FONTS, TEXT_RECS, TEXT_COLORS, CARD_BGS, CARD_RADII, RATIOS, RATIO_IDS, PER_CAT_OPTS, MAT_TONES, FRAME_COLORS, STICKERS: STICKER_IDS, TEXT_SEAM: SEAM_COLOR, PIN_QUERIES, PIN_FALLBACK,
+      pinSearch() {
+        const p = pinTarget();
+        return { catId: p.cat ? p.cat.id : null, label: p.label, query: p.query, href: PIN_URL + encodeURIComponent(p.query), text: `Pinterest에서 '${p.label}' 찾기 ↗` };
+      },
       getLayout() {
         const L = getLayout();
         return {
