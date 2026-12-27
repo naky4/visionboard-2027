@@ -932,7 +932,7 @@ a{ color:inherit; text-decoration:none; }
             </div>
           </div>
           <div class="pin-box" id="pinBox">
-            <a class="pin-btn" id="pinBtn" href="https://www.pinterest.co.kr/search/pins/?q=2027%20%EB%B9%84%EC%A0%84%EB%B3%B4%EB%93%9C" target="_blank" rel="noopener"><span class="pin-badge" aria-hidden="true">P</span><span class="pin-txt" id="pinTxt">Pinterest에서 '2027 비전보드' 찾기 ↗</span></a>
+            <a class="pin-btn" id="pinBtn" href="https://www.pinterest.co.kr/search/pins/?q=visionboard" target="_blank" rel="noopener"><span class="pin-badge" aria-hidden="true">P</span><span class="pin-txt" id="pinTxt">Pinterest에서 '2027 비전보드' 찾기 ↗</span></a>
             <p class="pin-hint">새 창에서 열린 사진은 저장·복사 후 여기에 올려 주세요</p>
           </div>
           <p class="hint-line">빈 칸을 누르면 앨범에서 사진을 고르고, 복사한 사진은 Ctrl/⌘+V로 바로 붙여넣을 수 있어요.</p>
@@ -1180,19 +1180,19 @@ window.VB_STICKER_DATA = {"v":"4.2","groups":[{"id":"animal","name":"동물 짤"
     { id: 'home',   ko: '집',        short: '집',     color: '#7E8F6A' },
   ];
   const DEFAULT_CATS = ['love', 'travel', 'money', 'health', 'beauty', 'career', 'home'];
-  /* v4.4 — ③ 카테고리·사진의 Pinterest 바로가기: 기본 주제 7개는 감성 검색어로 매핑,
-     직접 추가한 주제는 `2027 <이름> aesthetic vision board`, 주제가 없으면 폴백. */
+  /* v4.4 — ③ 카테고리·사진의 Pinterest 바로가기: 기본 주제 7개는 영문 1단어 검색어로 매핑,
+     직접 추가한 주제는 사용자가 적은 이름 그대로, 주제가 없으면 폴백(영문 1단어). */
   const PIN_URL = 'https://www.pinterest.co.kr/search/pins/?q=';
   const PIN_QUERIES = {
-    career: '2027 career work aesthetic vision board',
-    love:   '2027 couple love aesthetic vision board',
-    money:  '2027 money wealth aesthetic vision board',
-    health: '2027 wellness fitness aesthetic vision board',
-    beauty: '2027 beauty fashion aesthetic vision board',
-    travel: '2027 travel aesthetic vision board',
-    home:   '2027 cozy home interior aesthetic vision board',
+    career: 'career',
+    love:   'love',
+    money:  'money',
+    health: 'wellness',
+    beauty: 'beauty',
+    travel: 'travel',
+    home:   'home',
   };
-  const PIN_FALLBACK = { label: '2027 비전보드', query: '2027 비전보드' };
+  const PIN_FALLBACK = { label: '2027 비전보드', query: 'visionboard' };
 
   const FRAME_COLORS = ['#F7F3EC', '#FFFFFF', '#141414', '#2A211C', '#2F4634', '#D8B4BB'];
 
@@ -1745,7 +1745,7 @@ window.VB_STICKER_DATA = {"v":"4.2","groups":[{"id":"animal","name":"동물 짤"
     const focus = state.focusCat ? (CATS.find(c => c.id === state.focusCat) || state.customCats.find(c => c.id === state.focusCat)) : null;
     const cat = slotCat || focus;
     if (!cat) return { cat: null, label: PIN_FALLBACK.label, query: PIN_FALLBACK.query };
-    const query = PIN_QUERIES[cat.id] || `2027 ${cat.ko || catLabel(cat)} aesthetic vision board`;
+    const query = PIN_QUERIES[cat.id] || `${cat.ko || catLabel(cat)}`;
     return { cat, label: catLabel(cat), query };
   }
   const findText = id => state.texts.find(t => t.id === id);
